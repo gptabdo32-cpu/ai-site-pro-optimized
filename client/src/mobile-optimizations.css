@@ -1,0 +1,271 @@
+/* Mobile Performance Optimizations */
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile-first responsive typography */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    @apply text-2xl;
+  }
+
+  h2 {
+    @apply text-xl;
+  }
+
+  h3 {
+    @apply text-lg;
+  }
+
+  p {
+    @apply text-sm;
+  }
+
+  button {
+    min-height: 44px; /* Touch target size */
+    min-width: 44px;
+  }
+
+  /* Improve touch targets */
+  a, button, input[type="button"], input[type="submit"], input[type="reset"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Optimize form inputs for mobile */
+  input, textarea, select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  /* Optimize images for mobile */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Reduce padding on mobile */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Stack layouts vertically on mobile */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .flex-row {
+    flex-direction: column;
+  }
+
+  /* Optimize tech-card for mobile */
+  .tech-card {
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  /* Hide decorative elements on mobile */
+  .grid-bg {
+    display: none;
+  }
+
+  /* Optimize button styles for mobile */
+  .btn-neon-cyan,
+  .btn-neon-purple {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Optimize sidebar for tablet */
+  [data-sidebar] {
+    width: 240px;
+  }
+}
+
+/* Desktop optimizations */
+@media (min-width: 1025px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1280px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* Performance: Use GPU acceleration for animations */
+.animate-in,
+.animate-out,
+.transition-all {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimize scrolling performance */
+.overflow-auto,
+.overflow-y-auto,
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Optimize backdrop blur for mobile */
+@media (max-width: 768px) {
+  .backdrop-blur {
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Optimize shadows for performance */
+@media (max-width: 768px) {
+  .shadow,
+  .shadow-lg,
+  .shadow-xl {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+/* Optimize gradients for mobile */
+@media (max-width: 768px) {
+  .bg-gradient-to-r,
+  .bg-gradient-to-b {
+    background-size: 100% 100%;
+  }
+}
+
+/* Mobile-friendly focus states */
+@media (hover: none) and (pointer: coarse) {
+  button:hover,
+  a:hover {
+    background-color: inherit;
+  }
+
+  button:active,
+  a:active {
+    opacity: 0.8;
+  }
+}
+
+/* Optimize for low-end devices */
+@media (prefers-color-scheme: dark) {
+  /* Reduce color complexity on dark mode */
+  body {
+    background: #050810;
+  }
+
+  /* Simplify gradients */
+  .bg-gradient-to-r {
+    background: linear-gradient(to right, #0a0e27, #050810);
+  }
+}
+
+/* Safe area for notch devices */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .sticky {
+    padding-top: max(0, env(safe-area-inset-top));
+  }
+}
+
+/* Optimize for landscape mode on mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .min-h-screen {
+    min-height: auto;
+  }
+
+  .py-20 {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  header, footer {
+    padding: 0.5rem 0;
+  }
+}
+
+/* Optimize font loading */
+@font-face {
+  font-family: 'Inter';
+  font-display: swap; /* Show fallback while loading */
+  src: local('Inter');
+}
+
+/* Prevent layout shift */
+img {
+  aspect-ratio: attr(width) / attr(height);
+}
+
+/* Optimize for print */
+@media print {
+  .no-print {
+    display: none;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}
+
+/* Optimize scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 217, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.5);
+}
+
+/* Optimize for dark mode scrollbar */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.2);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 217, 255, 0.4);
+  }
+}
